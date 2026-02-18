@@ -2,6 +2,16 @@ from django.shortcuts import render
 from .forms import DonorSearch
 from dreg .models import DonorList
 from .models import SearchLogo
+from django.shortcuts import redirect
+from django.contrib import messages
+from django.conf import settings
+from dreg.models import PatientRequest, Notification
+
+# attempt to import Twilio client if available
+try:
+    from twilio.rest import Client as TwilioClient
+except Exception:
+    TwilioClient = None
 
 
 def searchdisplay(request):
@@ -37,3 +47,65 @@ def donorlistdetail(request, email):
         'details' : detail
     }
     return render(request, 'donor_l_d.html', context)
+
+
+def donor_request(request, email):
+    """Create a PatientRequest assigned to this donor and attempt to send an SMS notification.
+
+    This view expects POST with fields: `requester_name`, `blood_group`, `hospital`.
+    If Twilio settings are present (TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_FROM_NUMBER)
+    an SMS will be attempted; otherwise a Notification record will be created.
+    """
+    try:
+        donor = DonorList.objects.get(email=email)
+    except DonorList.DoesNotExist:
+        messages.error(request, 'Donor not found.')
+        return redirect('donorlistdetailsite', email=email)
+
+    if request.method == 'POST':
+        requester_name = request.POST.get('requester_name') or 'Anonymous'
+        blood_group = request.POST.get('blood_group') or ''
+        hospital = request.POST.get('hospital') or ''
+
+        # Use donor coordinates when patient coordinates aren't provided
+        lat = donor.latitude if donor.latitude is not None else 0.0
+        lon = donor.longitude if donor.longitude is not None else 0.0
+
+        pr = PatientRequest.objects.create(
+            requester_name=requester_name,
+            blood_group=blood_group,
+            hospital=hospital,
+            latitude=lat,
+            longitude=lon,
+            status='assigned',
+            assigned_donor=donor,
+        )
+
+        # create Notification record
+        Notification.objects.create(donor=donor, request=pr)
+
+        # Attempt to send SMS if donor has a phone and Twilio is configured
+        sent_sms = False
+        if donor.phone_number and TwilioClient and getattr(settings, 'TWILIO_ACCOUNT_SID', None):
+            try:
+                client = TwilioClient(settings.TWILIO_ACCOUNT_SID, settings.TWILIO_AUTH_TOKEN)
+                to_number = str(donor.phone_number)
+                from_number = settings.TWILIO_FROM_NUMBER
+                body = (
+                    f"Urgent blood request: {blood_group} needed at {hospital}. "
+                    f"Please check the site to accept."
+                )
+                client.messages.create(body=body, from_=from_number, to=to_number)
+                sent_sms = True
+            except Exception:
+                sent_sms = False
+
+        if sent_sms:
+            messages.success(request, 'Request sent and SMS delivered to donor.')
+        else:
+            messages.success(request, 'Request created; SMS not sent (not configured or failed).')
+
+        return redirect('donorlistdetailsite', email=email)
+
+    # If GET, redirect back to detail
+    return redirect('donorlistdetailsite', email=email)

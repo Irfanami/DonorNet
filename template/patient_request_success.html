@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="alert alert-success">Your request has been posted. Nearby donors will be notified.</div>
+  <p>Request ID: {{ request_obj.id }}</p>
+  <p>Hospital: {{ request_obj.hospital }}</p>
+</div>
+{% endblock %}

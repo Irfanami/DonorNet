@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-4">
+  {% if already %}
+    <div class="alert alert-info">This notification has already been accepted.</div>
+  {% else %}
+    <div class="alert alert-success">Thank you — you have accepted the request. Your availability has been updated and a reward coupon has been generated.</div>
+    <p>Request: {{ notification.request.blood_group }} at {{ notification.request.hospital }}</p>
+    <p>Your reward code: <strong>{{ notification.donor.reward_code }}</strong></p>
+    <p>Reward valid until: {{ notification.donor.reward_expires }}</p>
+  {% endif %}
+</div>
+{% endblock %}

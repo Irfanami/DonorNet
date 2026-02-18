@@ -1,4 +1,5 @@
 {% load static %}
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 
@@ -8,81 +9,83 @@
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
   <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
   <script src="{% static 'js/jquery.min.js' %}"></script>
-  <script src="{% static 'js/jquery-3.3.1.slim.min.js' %}"></script>
   <script src="{% static 'js/popper-1.14.7.js' %}"></script>
-  <script src="{% static 'js/bootstrap.min.js' %}%"></script>
+  <script src="{% static 'js/bootstrap.min.js' %}"></script>
   <link rel="shortcut icon" type="image/x-icon" href="{% static 'imge/logo/50.jpg' %}">
 
-  <title>PLASMA/BLOOD BANK SYSTEM</title>
+  <title>Blood & Plasma Bank — Welcome</title>
 </head>
 
 <body>
-  <div class="container-fluid">
-    <!-- head title -->
-    <h5 class="head text-white text-center p-3">PLASMA/BLOOD BANK SYSTEM</h5>
+  <div class="site-root">
 
-    <!-- navbar -->
-    <nav class="navbar navbar-expand-sm sticky-top">
+    <header class="site-header">
+      <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+          <a class="navbar-brand d-flex align-items-center" href="{% url 'homesite1' %}">
+            <img src="{% static 'imge/logo/50.jpg' %}" alt="logo" class="brand-logo mr-2">
+            <span class="brand-title">Blood & Plasma Bank</span>
+          </a>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
 
-      <!-- logo -->
-      <a class="navbar-brand ml-5" href="#">
-        <img src="{% static 'imge/logo/50.jpg' %}" alt="logo" style="width:60px;">
-      </a>
+          <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ml-auto align-items-lg-center">
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'homesite1' %}">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'searchsite1' %}">Search</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'dregsite' %}">Donor Registration</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'aboutsite1' %}">About</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'contactsite1' %}">Contact</a>
+              </li>
+              <li class="nav-item ml-2">
+                <a class="btn btn-primary btn-cta" href="/admin/">Admin</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
 
-      <!-- navbar item -->
-      <div class="col">
-        <ul class="navbar-nav flex-row-reverse">
-          <li class="nav-item text-dark">
-            <a class="nav-link font-weight-bolder" href="{% url 'aboutsite1' %}">About Us</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link font-weight-bolder" href="{% url 'contactsite1' %}">Contact Us</a>
-          </li>
-          <!-- Dropdown -->
-          <li class="nav-item dropdown">
-            <a class="nav-link font-weight-bolder" href="#" data-toggle="dropdown">
-              Log In
-            </a>
-            <div class="dropdown-menu">
-              <a class="dropdown-item font-weight-bolder" href="/admin/">Admin</a>
-            </div>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link font-weight-bolder" href="{% url 'dregsite' %}">Donor Registration</a>
-          </li>
-          <li class="nav-item font-weight-bolder">
-            <a class="nav-link" href="{% url 'searchsite1' %}">Search</a>
-          </li>
-          <li class="nav-item font-weight-bolder">
-            <a class="nav-link" href="{% url 'homesite1' %}">Home</a>
-          </li>
-        </ul>
+      <div class="hero text-center py-5">
+        <div class="container">
+          <h1 class="hero-title">Welcome — Give Life Through Donation</h1>
+          <p class="hero-sub">Friendly, safe, and caring — find donors or register to donate today.</p>
+        </div>
       </div>
-    </nav>
+    </header>
 
-    
-    {% block content %}
+    <main class="site-content">
+      <div class="container py-4">
+        {% block pre_content %}{% endblock %}
+        {% block content %}
 
+        {% endblock %}
+      </div>
+    </main>
 
-
-    {% endblock %}
-
-
-  <!-- footer -->
-  <div class="footer clearfix">
-    <p class="text-center text-white p-2">
-      MYSORE,KARNATAKA,INDIA<br>
-      Phone: 9876543210<br>
-      Email: plasmahelp@gmail.com<br>
-
-    </p>
-
-  </div>
-
-
-
-
+    <footer class="site-footer bg-dark text-light py-4 mt-5">
+      <div class="container d-flex justify-content-between align-items-center">
+        <div>
+          <strong>Blood & Plasma Bank</strong><br>
+          Mysore, Karnataka, India
+        </div>
+        <div class="text-right">
+          <div>Phone: 9876543210</div>
+          <div>Email: plasmahelp@gmail.com</div>
+        </div>
+      </div>
+    </footer>
 
   </div>
 </body>

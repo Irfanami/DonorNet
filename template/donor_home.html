@@ -1,49 +1,51 @@
 {% extends 'home_base.html' %}
 
-
 {% block content %}
 
+<div class="row">
+    <div class="col-md-8">
+        <div class="card card-modern mb-4 p-4">
+            <div class="card-body">
+                <h3 class="card-title">{{ our_vision.title }}</h3>
+                <p class="card-text text-muted">{{ our_vision.body_text }}</p>
+                <a href="{% url 'dregsite' %}" class="btn btn-primary">Register to Donate</a>
+            </div>
+        </div>
 
-<!--1st post -->
-<div class="post clearfix">
-    <!-- post for image -->
-    <div class="postimg float-left">
-        <img src="{{ our_vision.body_img.url }}" class="img-thumbnail" alt="Post 1st image">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card card-modern mb-4 p-3">
+                    <h5 class="card-title">{{ donor_opinion.title }}</h5>
+                    <p class="card-text text-muted">{{ donor_opinion.body_text|truncatechars:300 }}</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card card-modern mb-4 p-3">
+                    <h5 class="card-title">{{ user_opinion.title }}</h5>
+                    <p class="card-text text-muted">{{ user_opinion.body_text|truncatechars:300 }}</p>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <!-- post for blog -->
-    <div class="post_dec float-right">
-        <h2 class="font-weight-bold">{{ our_vision.title }}</h2>
-        <p class="text-break">{{ our_vision.body_text }}</p>
-    </div>
+    <aside class="col-md-4">
+        <div class="card card-modern mb-4 p-3">
+            <h5 class="mb-3">Quick Actions</h5>
+            <a href="{% url 'dregsite' %}" class="btn btn-block btn-primary mb-2">Register as Donor</a>
+            <a href="{% url 'searchsite1' %}" class="btn btn-outline-secondary btn-block mb-2">Find Donors</a>
+            <a href="{% url 'contactsite1' %}" class="btn btn-outline-secondary btn-block">Contact Support</a>
+        </div>
+
+        <div class="card card-modern mb-4 p-3">
+            <h6 class="mb-2">Why Donate?</h6>
+            <ul class="list-unstyled text-muted small mb-0">
+                <li>• Saves lives in emergencies</li>
+                <li>• Quick and safe process</li>
+                <li>• Community support and awareness</li>
+            </ul>
+        </div>
+    </aside>
 </div>
-
-<!-- 2nd post -->
-<div class="post2 clearfix">
-    <!-- pors for image -->
-    <div class="postimg2 float-right">
-        <img src="{{ donor_opinion.body_img.url }}" class="img-thumbnail" alt="Post 1st image">
-    </div>
-    <!-- post for blog -->
-    <div class="post_dec2 float-left">
-        <h2 class="font-weight-bold">{{ donor_opinion.title }}</h2>
-        <p class="text-break text-justify">{{ donor_opinion.body_text }}</p>
-    </div>
-</div>
-
-<!-- 3dr post -->
-<div class="post3 clearfix">
-    <!-- post for image -->
-    <div class="postimg3 float-left">
-        <img src="{{ user_opinion.body_img.url }}" class="img-thumbnail" alt="Post 1st image">
-    </div>
-    <!-- post for blog -->
-    <div class="post_dec3 float-right">
-        <h2 class="font-weight-bold">{{ user_opinion.title }}</h2>
-        <p class="text-justify">{{ user_opinion.body_text }}</p>
-    </div>
-</div>
-    
 
 {% endblock %}
 

@@ -1,132 +1,47 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends 'base.html' %}
+{% load static %}
 
-<head>
-
-    {% load static %}
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
-    <script src="{% static 'js/jquery.min.js' %}"></script>
-    <script src="{% static 'js/jquery-3.3.1.slim.min.js' %}"></script>
-    <script src="{% static 'js/popper-1.14.7.js' %}"></script>
-    <script src="{% static 'js/bootstrap.min.js' %}"></script>
-    <link rel="shortcut icon" type="image/x-icon" href="{% static 'imge/logo/50.jpg' %}">
-
-    <title>PLASMA/BLOOD BANK SYSTEM</title>
-</head>
-
-<body>
-    <div class="container-fluid">
-        <!-- head title -->
-        <header>
-            <h5 class="head text-white text-center p-3">PLASMA/BLOOD BANK SYSTEM</h5>
-        </header>
-
-        <!-- navbar -->
-        <nav class="navbar navbar-expand-sm sticky-top">
-
-            <!-- logo -->
-            <a class="navbar-brand ml-5" href="#">
-                <img src="{% static 'imge/logo/50.jpg' %}" alt="logo" style="width:60px;">
-            </a>
-
-            <!-- navbar item -->
-            <div class="col">
-                <ul class="navbar-nav flex-row-reverse">
-                    <li class="nav-item text-dark">
-                        <a class="nav-link font-weight-bolder" href="{% url 'aboutsite1' %}">About Us</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link font-weight-bolder" href="{% url 'contactsite1' %}">Contact Us</a>
-                    </li>
-                    <!-- Dropdown -->
-                    <li class="nav-item dropdown">
-                        <a class="nav-link font-weight-bolder" href="#" data-toggle="dropdown">
-              Log In
-            </a>
-                        <div class="dropdown-menu">
-                            <a class="dropdown-item font-weight-bolder" href="/admin/">Admin</a>
-                        </div>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link font-weight-bolder" href="{% url 'dregsite' %}">Donor Registration</a>
-                    </li>
-                    <li class="nav-item font-weight-bolder">
-                        <a class="nav-link" href="{% url 'searchsite1' %}">Search</a>
-                    </li>
-                    <li class="nav-item font-weight-bolder">
-                        <a class="nav-link" href="{% url 'homesite1' %}">Home</a>
-                    </li>
-                </ul>
-            </div>
-        </nav>
-
-        <!-- Carousel  -->
-        <div class="carousel_slid">
-            <div class="opacity_carousel"></div>
-            <div id="slide" class="carousel slide" data-ride="carousel">
-                <!-- carousel indicators -->
-                <ul class="carousel-indicators">
-                    <li data-target="#slide" data-slide-to="0" class="active"></li>
-                    <li data-target="#slide" data-slide-to="1"></li>
-                    <li data-target="#slide" data-slide-to="2"></li>
-                </ul>
-                <div class="carousel-inner">
-                    <div class="carousel-item carousel-img-1 active">
-                         <img src="{{ home_slider.slider_1.url }}" alt="Slid Image">
-                        <div class="carousel-caption">
-                            <h3>Just Donate Blood</h3>
-                            <p>Do yout know just a point of blood can save up to 3 lives?</p>
-                        </div>
-                    </div>
-                    <!-- carousel item -->
-                    <div class="carousel-item carousel-img-2">
-                        <img src="{{ home_slider.slider_2.url }}" alt="Slid Image">
-                        <div class="carousel-caption">
-                            <h3>Just Donate Blood</h3>
-                            <p>Donating blood is safe.</p>
-                        </div>
-                    </div>
-                    <div class="carousel-item carousel-img-3">
-                        <img src="{{ home_slider.slider_3.url }}" alt="Slid Image">
-                        <div class="carousel-caption">
-                            <h3>Just Donate Blood</h3>
-                            <p>Donating blood is simple,painless and noble</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- carousel control -->
-                <a class="carousel-control-prev" href="#slide" data-slide="prev">
-                    <span class="carousel-control-prev-icon"></span>
-                </a>
-                <a class="carousel-control-next" href="#slide" data-slide="next">
-                    <span class="carousel-control-next-icon"></span>
-                </a>
-            </div>
-        </div>
-
-        {% block content %} 
-        
-        
-        {% endblock %}
-
-        <!-- footer -->
-        <div class="footer clearfix">
-            <p class="text-center text-white p-2">
-                <br> MYSORE,KARNATAKA,INDIA
-                <br> Phone: 9876543210
-                <br> Email: plasmahelp@gmail.com
-                <br>
-
-            </p>
-
-        </div>
-
+{% block pre_content %}
+<!-- Clean hero (no images) -->
+<div class="home-hero py-5" style="background-image: url('{% static 'imge/a.jpg' %}'); background-size: cover; background-position: center;">
+  <div class="hero-overlay"></div>
+  <div class="container text-center text-white position-relative">
+    <h2 class="hero-title">Community Blood & Plasma Services</h2>
+    <p class="hero-sub lead">Professional, safe, and compassionate donation services.</p>
+    <div class="mt-4 d-flex justify-content-center">
+      <a class="btn btn-primary mr-2" href="{% url 'dregsite' %}">Register to Donate</a>
+      <a class="btn btn-outline-light mr-2" href="{% url 'searchsite1' %}">Find Donors</a>
+      <a class="btn btn-danger" href="{% url 'patient_request_new' %}">Request Blood</a>
     </div>
-</body>
+  </div>
+</div>
 
-</html>
+<!-- Features (text-only) -->
+<section class="home-features py-4">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="feature-card p-4 text-center card-modern">
+          <img src="{% static 'imge/post/a.jpg' %}" alt="safety" class="feature-icon mb-3">
+          <div class="feature-title h5">Standardized Safety</div>
+          <p class="text-muted">Trained staff and sterile procedures.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card p-4 text-center card-modern">
+          <img src="{% static 'imge/post/b.jpg' %}" alt="matching" class="feature-icon mb-3">
+          <div class="feature-title h5">Fast Matching</div>
+          <p class="text-muted">Quickly connect donors to recipients.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card p-4 text-center card-modern">
+          <img src="{% static 'imge/post/c.jpg' %}" alt="community" class="feature-icon mb-3">
+          <div class="feature-title h5">Community Support</div>
+          <p class="text-muted">Local drives and awareness programs.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

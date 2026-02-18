@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-4">
+  <h3>Report a Blood/Plasma Need</h3>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-danger" type="submit">Submit Request</button>
+  </form>
+</div>
+{% endblock %}

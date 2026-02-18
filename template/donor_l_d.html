@@ -22,7 +22,27 @@
                 <p><strong>Cardiac:</strong> {{details.cardiac}}</p>
                 <p><strong>Bleeding Disorders:</strong> {{details.bleeding_disorders}}</p>
                 <p><strong>HBSAG HCV HIV:</strong> {{details.hbsAg_hcv_hIV}}</p>
-        </div>
+                </div>
+
+                <div class="m-5">
+                        <h3>Request this donor</h3>
+                        <form method="post" action="{% url 'donor_request' details.email %}">
+                                {% csrf_token %}
+                                <div class="form-group">
+                                        <label for="requester_name">Your name</label>
+                                        <input name="requester_name" id="requester_name" class="form-control" placeholder="Your name">
+                                </div>
+                                <div class="form-group">
+                                        <label for="blood_group">Required blood group</label>
+                                        <input name="blood_group" id="blood_group" class="form-control" placeholder="e.g. O+">
+                                </div>
+                                <div class="form-group">
+                                        <label for="hospital">Hospital / Location</label>
+                                        <input name="hospital" id="hospital" class="form-control" placeholder="Hospital name or address">
+                                </div>
+                                <button type="submit" class="btn btn-danger">Request Donor</button>
+                        </form>
+                </div>
         </div>
 
 
