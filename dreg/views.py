@@ -2,6 +2,7 @@ from django.shortcuts import render
 from .forms import DonorRegistration
 from .models import DonorList
 from .models import Notification, PatientRequest
+from .models import CouponRedemption
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse
 from .forms import PatientRequestForm
@@ -76,8 +77,13 @@ def accept_notification(request, notification_id):
 
     # mark donor as donated (sets unavailable and reward)
     donor.mark_donated()
+    # prepare coupon message for donor
+    coupon_msg = (
+        f"Present this coupon (code: {donor.reward_code}) to receive {donor.reward_discount}% "
+        f"discount on medicine at {req.hospital}. Please show this coupon together with the receipt from the blood bank after donating blood."
+    )
 
-    return render(request, 'notification_accept.html', {'already': False, 'notification': notification})
+    return render(request, 'notification_accept.html', {'already': False, 'notification': notification, 'coupon_message': coupon_msg})
 
 
 def patient_request_new(request):
@@ -157,6 +163,21 @@ def donor_login_view(request):
     return render(request, 'donor_login.html', {'msg': msg})
 
 
+def patient_login_view(request):
+    """Simple patient login: authenticate by email/password and redirect to patient request page."""
+    msg = None
+    if request.method == 'POST':
+        email = request.POST.get('email')
+        password = request.POST.get('password')
+        user = authenticate(username=email, password=password)
+        if user is not None:
+            login(request, user)
+            return redirect('patient_request_new')
+        else:
+            msg = 'Invalid credentials'
+    return render(request, 'patient_login.html', {'msg': msg})
+
+
 def donor_logout_view(request):
     logout(request)
     return redirect('dregsite')
@@ -172,4 +193,36 @@ def donor_dashboard(request):
 
     notes = Notification.objects.filter(donor=donor).order_by('-sent_at')
     return render(request, 'donor_dashboard.html', {'donor': donor, 'notifications': notes})
+
+
+def coupon_print(request, code):
+    """Show printable coupon by reward code."""
+    donor = get_object_or_404(DonorList, reward_code=code)
+    return render(request, 'coupon_print.html', {'donor': donor})
+
+
+def coupon_redeem(request, code):
+    """Mark coupon redeemed and store redemption details."""
+    donor = get_object_or_404(DonorList, reward_code=code)
+    if request.method == 'POST':
+        redeemed_by = request.POST.get('redeemed_by', '')
+        receipt_info = request.POST.get('receipt_info', '')
+        request_id = request.POST.get('request_id')
+        linked_request = None
+        if request_id:
+            try:
+                linked_request = PatientRequest.objects.get(id=int(request_id))
+            except Exception:
+                linked_request = None
+
+        # create redemption record
+        CouponRedemption.objects.create(donor=donor, request=linked_request, redeemed_by=redeemed_by, receipt_info=receipt_info)
+
+        # mark reward used
+        donor.reward_active = False
+        donor.save()
+
+        return render(request, 'coupon_redeemed.html', {'donor': donor})
+
+    return redirect('coupon_print', code=code)
 

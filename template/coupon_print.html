@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="card">
+    <div class="card-body">
+      <h3>Coupon — {{ donor.reward_code }}</h3>
+      <p><strong>Donor:</strong> {{ donor.name }}</p>
+      <p><strong>Discount:</strong> {{ donor.reward_discount }}% off on medicine</p>
+      <p><strong>Valid until:</strong> {{ donor.reward_expires }}</p>
+      <p><strong>Hospital:</strong> (Show this coupon at the blood bank/hospital accepting donors)</p>
+      <hr />
+      <p>Present this coupon together with the receipt from the blood bank after donating blood to redeem your discount.</p>
+
+      <form method="post" action="{% url 'coupon_redeem' donor.reward_code %}">
+        {% csrf_token %}
+        <div class="form-group">
+          <label>Redeemed by (hospital / staff name)</label>
+          <input name="redeemed_by" class="form-control">
+        </div>
+        <div class="form-group">
+          <label>Receipt info / notes</label>
+          <textarea name="receipt_info" class="form-control" rows="3"></textarea>
+        </div>
+        <input type="hidden" name="request_id" value="">
+        <button type="submit" class="btn btn-success">Mark as Redeemed</button>
+        <button type="button" class="btn btn-secondary" onclick="window.print()">Print Coupon</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

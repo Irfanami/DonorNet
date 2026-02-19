@@ -9,6 +9,16 @@
     <p>Request: {{ notification.request.blood_group }} at {{ notification.request.hospital }}</p>
     <p>Your reward code: <strong>{{ notification.donor.reward_code }}</strong></p>
     <p>Reward valid until: {{ notification.donor.reward_expires }}</p>
+    {% if coupon_message %}
+      <hr />
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Your Coupon</h5>
+          <p class="card-text">{{ coupon_message }}</p>
+          <p class="small text-muted">Keep this code safe — show it together with the blood bank receipt when you donate.</p>
+        </div>
+      </div>
+    {% endif %}
   {% endif %}
 </div>
 {% endblock %}

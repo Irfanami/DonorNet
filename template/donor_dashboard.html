@@ -6,6 +6,7 @@
     <div class="alert alert-warning">{{ error }}</div>
   {% else %}
     <h3>Welcome, {{ donor.name }}</h3>
+    <p><strong>Status:</strong> {% if donor.is_currently_available %}Available{% else %}Unavailable{% endif %}</p>
     <p>Your reward: {% if donor.reward_active %}<strong>{{ donor.reward_discount }}% off</strong> (code: {{ donor.reward_code }}) until {{ donor.reward_expires }}{% else %}No active reward{% endif %}</p>
     <h5 class="mt-4">Notifications</h5>
     <table class="table">

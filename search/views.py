@@ -6,6 +6,7 @@ from django.shortcuts import redirect
 from django.contrib import messages
 from django.conf import settings
 from dreg.models import PatientRequest, Notification
+import threading
 
 # attempt to import Twilio client if available
 try:
@@ -84,26 +85,30 @@ def donor_request(request, email):
         # create Notification record
         Notification.objects.create(donor=donor, request=pr)
 
-        # Attempt to send SMS if donor has a phone and Twilio is configured
-        sent_sms = False
-        if donor.phone_number and TwilioClient and getattr(settings, 'TWILIO_ACCOUNT_SID', None):
-            try:
-                client = TwilioClient(settings.TWILIO_ACCOUNT_SID, settings.TWILIO_AUTH_TOKEN)
-                to_number = str(donor.phone_number)
-                from_number = settings.TWILIO_FROM_NUMBER
-                body = (
-                    f"Urgent blood request: {blood_group} needed at {hospital}. "
-                    f"Please check the site to accept."
-                )
-                client.messages.create(body=body, from_=from_number, to=to_number)
-                sent_sms = True
-            except Exception:
-                sent_sms = False
+        # Attempt to send SMS via helper (normalize number first)
+        from dreg.utils import normalize_number, send_sms_via_twilio
 
-        if sent_sms:
-            messages.success(request, 'Request sent and SMS delivered to donor.')
+        recipient = None
+        try:
+            recipient = normalize_number(donor.phone_number, default_region='IN')
+        except Exception:
+            recipient = None
+
+        body = f"Urgent blood request: {blood_group} needed at {hospital}. Please open the app to respond."
+        sent_sms = False
+        sms_info = None
+        if recipient:
+            # send SMS in background thread to avoid blocking the request
+            def _send():
+                ok, info = send_sms_via_twilio(recipient, body)
+                if ok:
+                    # could log success or update a DB field if desired
+                    pass
+            t = threading.Thread(target=_send, daemon=True)
+            t.start()
+            messages.success(request, 'Request created; SMS queued to donor.')
         else:
-            messages.success(request, 'Request created; SMS not sent (not configured or failed).')
+            messages.success(request, 'Request created; SMS not sent (invalid number or not configured).')
 
         return redirect('donorlistdetailsite', email=email)
 

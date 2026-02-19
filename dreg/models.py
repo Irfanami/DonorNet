@@ -9,6 +9,7 @@ from django.dispatch import receiver
 from django.conf import settings
 from django.core.mail import send_mail
 import math
+from django.utils import timezone
 
 
 #Donor resistration forms data table
@@ -48,7 +49,7 @@ class DonorList(models.Model):
         max_length=154, blank=True, null=True,
         choices=blood_choices
         )
-    phone_number = models.IntegerField(blank=True, null=True)
+    phone_number = models.CharField(max_length=20, blank=True, null=True)
     email = models.EmailField(max_length=100, blank=True, null=True, unique=True)
     occupation = models.CharField(max_length=10, blank=True, null=True)
     home_address = models.TextField(blank=True, null=True)
@@ -108,9 +109,6 @@ class DonorList(models.Model):
     reward_expires = models.DateTimeField(blank=True, null=True)
     reward_discount = models.PositiveSmallIntegerField(default=50, editable=False)
     # Link to Django user account for donor authentication
-    user = models.OneToOneField(User, blank=True, null=True, on_delete=models.SET_NULL, related_name='donor_profile')
-
-
 
     def __str__(self):
         return self.name
@@ -177,6 +175,17 @@ class Notification(models.Model):
 
     def __str__(self):
         return f"Notification to {self.donor} for request {self.request_id}"
+
+
+class CouponRedemption(models.Model):
+    donor = models.ForeignKey('DonorList', on_delete=models.CASCADE, related_name='redemptions')
+    request = models.ForeignKey('PatientRequest', blank=True, null=True, on_delete=models.SET_NULL, related_name='redemptions')
+    redeemed_by = models.CharField(max_length=200, blank=True, null=True)
+    receipt_info = models.TextField(blank=True, null=True)
+    redeemed_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Coupon {self.donor.reward_code} redeemed by {self.redeemed_by} at {self.redeemed_at}"
 
 
 def haversine_km(lat1, lon1, lat2, lon2):
